@@ -1,4 +1,4 @@
-package model;
+package com.kauamarinho.restlab.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,11 +11,11 @@ public class Livro {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // definem a chave primária
     private Long id;
-    private String anoPublicacao;
+    private Integer anoPublicacao;
     private String isbn;
     private String titulo;
 
-    private Livro (){}
+    public Livro() {}
 
     public Long getId() {
         return id;
@@ -43,11 +43,11 @@ public class Livro {
 
     private String autor;
 
-    public String getAnoPublicacao() {
+    public Integer getAnoPublicacao() {
         return anoPublicacao;
     }
 
-    public void setAnoPublicacao(String anoPublicacao) {
+    public void setAnoPublicacao(Integer anoPublicacao) {
         this.anoPublicacao = anoPublicacao;
     }
 

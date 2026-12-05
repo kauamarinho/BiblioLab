@@ -1,10 +1,10 @@
-package controller;
+package com.kauamarinho.restlab.controller;
 
-import model.Livro;
+import com.kauamarinho.restlab.model.Livro;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import repository.LivroRepository;
+import com.kauamarinho.restlab.repository.LivroRepository;
 
 import java.util.List;
 
@@ -12,7 +12,8 @@ import java.util.List;
 
 // ligam um método HTTP a um método Java. GET lê, POST cria, PUT substitui e DELETE apaga.
 
-//@PathVariable lê o {id} da URL. @RequestBody converte o JSON do corpo em objeto Java.
+//@PathVariable lê o {id} da URL.
+// @RequestBody converte o JSON do corpo em objeto Java.
 
 //O repository é injetado pelo construtor.
 // Isso é injeção de dependência:
