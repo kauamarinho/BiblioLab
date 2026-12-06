@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.kauamarinho</groupId>
-	<artifactId>RestLab</artifactId>
+	<artifactId>BiblioLab</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>RestLab</name>
 	<description>RestLab</description>
