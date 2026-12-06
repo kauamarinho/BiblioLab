@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class LivroMapper {
 
+    /// DTO que chegou na API -> entidade que vai para o banco
     public Livro toEntity(LivroRequestDTO dto) {
         Livro livro = new Livro();
         livro.setTitulo(dto.titulo());
@@ -25,6 +26,7 @@ public class LivroMapper {
         return livro;
     }
 
+    /// entidade que veio do banco -> DTO que sai na resposta
     public LivroResponseDTO toResponse(Livro livro) {
         return new LivroResponseDTO(
                 livro.getId(),
