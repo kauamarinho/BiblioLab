@@ -1,9 +1,6 @@
 package com.kauamarinho.restlab.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity // marca a classe livro como tabela, o jpa cria a tabela sozinho a partir dela
 public class Livro {
@@ -15,7 +12,18 @@ public class Livro {
     private String isbn;
     private String titulo;
 
+    @Enumerated(EnumType.STRING)
+    private Genero genero;
+
     public Livro() {}
+
+    public Genero getGenero() {
+        return genero;
+    }
+
+    public void setGenero(Genero genero) {
+        this.genero = genero;
+    }
 
     public Long getId() {
         return id;
@@ -58,4 +66,7 @@ public class Livro {
     public void setIsbn(String isbn) {
         this.isbn = isbn;
     }
+
+
+
 }
