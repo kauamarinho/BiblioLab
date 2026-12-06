@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class LivroService {
 
-    private final LivroRepository repository;
+    private final LivroRepository repository;  // Os campos final garantem que nada fica nulo e facilitam testar com Mockito.
     private final LivroMapper mapper;
 
     public LivroService(LivroRepository repository, LivroMapper mapper) {
@@ -19,8 +19,8 @@ public class LivroService {
     }
 
     public LivroResponseDTO criar(LivroRequestDTO request) {
-        Livro livro = mapper.toEntity(request);
-        Livro salvo = repository.save(livro);
-        return mapper.toResponse(salvo);
+        Livro livro = mapper.toEntity(request); // DTO -> entidade
+        Livro salvo = repository.save(livro); // INSERT no H2
+        return mapper.toResponse(salvo); // entidade -> DTO
     }
 }
