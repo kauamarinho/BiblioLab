@@ -2,7 +2,8 @@ package com.kauamarinho.restlab.model;
 
 import jakarta.persistence.*;
 
-@Entity // marca a classe livro como tabela, o jpa cria a tabela sozinho a partir dela
+@Entity
+@Table(name = "livros") // marca a classe livro como tabela, o jpa cria a tabela sozinho a partir dela
 public class Livro {
 
     @Id
