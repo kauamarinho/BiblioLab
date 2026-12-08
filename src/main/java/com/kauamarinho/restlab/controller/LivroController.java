@@ -1,6 +1,10 @@
 package com.kauamarinho.restlab.controller;
 
+import com.kauamarinho.restlab.dto.LivroRequestDTO;
+import com.kauamarinho.restlab.dto.LivroResponseDTO;
 import com.kauamarinho.restlab.model.Livro;
+import com.kauamarinho.restlab.service.LivroService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -26,9 +30,11 @@ import java.util.List;
 public class LivroController {
 
     private final LivroRepository repository;
+    private final LivroService service;
 
-    public LivroController(LivroRepository repository){
+    public LivroController(LivroRepository repository, LivroService service){
         this.repository = repository;
+        this.service = service;
     }
 
     @GetMapping
@@ -42,10 +48,14 @@ public class LivroController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    /// @Valid dispara as validações do DTO (@NotBlank, @Size, @NotNull) antes de entrar no método.
+    ///Se algo falhar, o Spring responde 400 Bad Request sem chegar no service.
+
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Livro salvar(@RequestBody Livro livro){
-        return repository.save(livro);
+    public ResponseEntity<LivroResponseDTO> criar(@RequestBody @Valid LivroRequestDTO request) {
+        LivroResponseDTO criado = service.criar(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(criado);
     }
 
     @PutMapping("/{id}")
