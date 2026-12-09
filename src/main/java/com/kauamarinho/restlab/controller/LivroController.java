@@ -13,6 +13,7 @@ import com.kauamarinho.restlab.repository.LivroRepository;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 // @GetMapping, @PostMapping, @PutMapping e @DeleteMapping
 
@@ -47,9 +48,13 @@ public class LivroController {
     }
 
     @GetMapping
-    public Page<LivroListagemDTO> listar(Pageable paginacao) {
+    public Page<LivroListagemDTO> listar(@PageableDefault(size = 10, sort = {"titulo"}) Pageable paginacao) {
         return service.listar(paginacao);
     }
+
+
+
+
     /// @Valid dispara as validações do DTO (@NotBlank, @Size, @NotNull) antes de entrar no método.
     ///Se algo falhar, o Spring responde 400 Bad Request sem chegar no service.
 

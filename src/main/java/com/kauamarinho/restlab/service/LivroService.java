@@ -9,7 +9,7 @@ import com.kauamarinho.restlab.repository.LivroRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional; // use este import, não o jakarta.transaction.Transactional
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class LivroService {
@@ -29,8 +29,7 @@ public class LivroService {
 
     /// @Transactional: o método roda dentro de uma transação. Se algo lançar exceção no meio,
     /// o Spring faz rollback e nada fica pela metade no banco.
-    /// Por enquanto só o criar escreve. Quando entrarem atualizar e excluir, eles também recebem @Transactional.
-    /// Métodos só de leitura (listar, buscar) vão usar @Transactional(readOnly = true) mais para frente.
+
     @Transactional
     public LivroResponseDTO criar(LivroRequestDTO request) {
         Livro livro = mapper.toEntity(request); // DTO -> entidade
