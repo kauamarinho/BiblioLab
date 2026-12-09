@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.controller;
 
+import com.kauamarinho.restlab.dto.LivroAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LivroListagemDTO;
 import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import com.kauamarinho.restlab.dto.LivroResponseDTO;
@@ -65,15 +66,9 @@ public class LivroController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Livro> atualizar(@PathVariable Long id, @RequestBody Livro dados) {
-
-        return repository.findById(id).map(livro -> {
-            livro.setTitulo(dados.getTitulo());
-            livro.setAutor(dados.getAutor());
-            livro.setIsbn(dados.getIsbn());
-            livro.setAnoPublicacao(dados.getAnoPublicacao());
-            return ResponseEntity.ok(repository.save(livro));
-        }).orElse(ResponseEntity.notFound().build());
+    public LivroResponseDTO atualizar(@PathVariable Long id,
+                                      @RequestBody @Valid LivroAtualizacaoDTO dados) {
+        return service.atualizar(id, dados);
     }
 
     @DeleteMapping("/{id}")

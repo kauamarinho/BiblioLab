@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.service;
 
+import com.kauamarinho.restlab.dto.LivroAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LivroListagemDTO;
 import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import com.kauamarinho.restlab.dto.LivroResponseDTO;
@@ -35,5 +36,12 @@ public class LivroService {
         Livro livro = mapper.toEntity(request); // DTO -> entidade
         Livro salvo = repository.save(livro); // INSERT no H2
         return mapper.toResponse(salvo); // entidade -> DTO
+    }
+
+    @Transactional
+    public LivroResponseDTO atualizar(Long id, LivroAtualizacaoDTO dados) {
+        Livro livro = repository.getReferenceById(id);
+        livro.atualizar(dados);
+        return mapper.toResponse(livro);
     }
 }
