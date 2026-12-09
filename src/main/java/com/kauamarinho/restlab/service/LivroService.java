@@ -1,10 +1,13 @@
 package com.kauamarinho.restlab.service;
 
+import com.kauamarinho.restlab.dto.LivroListagemDTO;
 import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import com.kauamarinho.restlab.dto.LivroResponseDTO;
 import com.kauamarinho.restlab.mapper.LivroMapper;
 import com.kauamarinho.restlab.model.Livro;
 import com.kauamarinho.restlab.repository.LivroRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional; // use este import, não o jakarta.transaction.Transactional
 
@@ -17,6 +20,11 @@ public class LivroService {
     public LivroService(LivroRepository repository, LivroMapper mapper) {
         this.repository = repository;
         this.mapper = mapper;
+    }
+
+    @Transactional(readOnly = true)
+    public Page<LivroListagemDTO> listar(Pageable paginacao) {
+        return repository.findAll(paginacao).map(LivroListagemDTO::new);
     }
 
     /// @Transactional: o método roda dentro de uma transação. Se algo lançar exceção no meio,

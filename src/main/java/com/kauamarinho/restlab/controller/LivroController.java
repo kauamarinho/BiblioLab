@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.controller;
 
+import com.kauamarinho.restlab.dto.LivroListagemDTO;
 import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import com.kauamarinho.restlab.dto.LivroResponseDTO;
 import com.kauamarinho.restlab.model.Livro;
@@ -10,7 +11,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.kauamarinho.restlab.repository.LivroRepository;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 // @GetMapping, @PostMapping, @PutMapping e @DeleteMapping
 
@@ -37,11 +39,6 @@ public class LivroController {
         this.service = service;
     }
 
-    @GetMapping
-    public List<Livro> findAll(){
-        return repository.findAll();
-    }
-
     @GetMapping("/{id}")
     public ResponseEntity<Livro> buscar(@PathVariable Long id) {
             return repository.findById(id)
@@ -49,6 +46,10 @@ public class LivroController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @GetMapping
+    public Page<LivroListagemDTO> listar(Pageable paginacao) {
+        return service.listar(paginacao);
+    }
     /// @Valid dispara as validações do DTO (@NotBlank, @Size, @NotNull) antes de entrar no método.
     ///Se algo falhar, o Spring responde 400 Bad Request sem chegar no service.
 
