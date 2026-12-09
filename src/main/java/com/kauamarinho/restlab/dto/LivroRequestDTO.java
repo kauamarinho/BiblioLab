@@ -14,7 +14,7 @@ public record LivroRequestDTO(
         @Size(max = 255, message = "O título deve ter no máximo 255 caracteres")
         String titulo,
 
-        @NotBlank(message = "O título é obrigatório")
+        @NotBlank(message = "O autor é obrigatório")
         @Size(max = 255, message = "O título deve ter no máximo 255 caracteres")
         String autor,
 
