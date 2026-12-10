@@ -30,6 +30,13 @@ public class LivroService {
                 .map(LivroListagemDTO::new);
     }
 
+    @Transactional(readOnly = true)
+    public LivroResponseDTO detalhar(Long id) {
+        Livro livro = repository.findById(id)
+                .orElseThrow(EntityNotFoundException::new);
+        return mapper.toResponse(livro);
+    }
+
     /// @Transactional: o método roda dentro de uma transação. Se algo lançar exceção no meio,
     /// o Spring faz rollback e nada fica pela metade no banco.
 
