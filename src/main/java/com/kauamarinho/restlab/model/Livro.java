@@ -17,6 +17,8 @@ public class Livro {
     @Enumerated(EnumType.STRING)
     private Genero genero;
 
+    private Boolean ativo = true; // mapeia a coluna "ativo"; todo livro novo já nasce ativo (new Livro() no mapper)
+
     public Livro() {}
 
     public Genero getGenero() {
@@ -67,6 +69,10 @@ public class Livro {
 
     public void setIsbn(String isbn) {
         this.isbn = isbn;
+    }
+
+    public Boolean getAtivo() { // só getter: ninguém de fora muda "ativo" direto, isso vai ser feito por um método de negócio (commit 22)
+        return ativo;
     }
 
     public void atualizar(LivroAtualizacaoDTO dados) {
