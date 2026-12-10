@@ -6,29 +6,17 @@ import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import com.kauamarinho.restlab.dto.LivroResponseDTO;
 import com.kauamarinho.restlab.service.LivroService;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriComponentsBuilder;
 
-/// @GetMapping, @PostMapping, @PutMapping e @DeleteMapping
+import java.net.URI;
 
-/// ligam um método HTTP a um método Java. GET lê, POST cria, PUT substitui e DELETE apaga.
-
-/// @PathVariable lê o {id} da URL.
-/// @RequestBody converte o JSON do corpo em objeto Java.
-
-///  O repository é injetado pelo construtor.
-///  Isso é injeção de dependência:
-///  o Spring cria o LivroRepository e entrega pronto.
-///  Com um único construtor, nem precisa de @Autowired.
-
-@RestController // @RestController junta @Controller e @ResponseBody: a classe recebe requisições HTTP e o retorno vira JSON automaticamente.
-@RequestMapping("/livros") // @RequestMapping("/livros") define o prefixo de URL de todos os métodos.
-
+@RestController
+@RequestMapping("/livros")
 public class LivroController {
 
     private final LivroService service;
@@ -37,30 +25,31 @@ public class LivroController {
         this.service = service;
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<LivroResponseDTO> detalhar(@PathVariable Long id) {
-        LivroResponseDTO livro = service.detalhar(id);
-        return ResponseEntity.ok(livro);
+    @PostMapping
+    public ResponseEntity<LivroResponseDTO> criar(@RequestBody @Valid LivroRequestDTO request,
+                                                  UriComponentsBuilder uriBuilder) {
+        LivroResponseDTO criado = service.criar(request);
+        URI uri = uriBuilder.path("/livros/{id}")
+                .buildAndExpand(criado.id())
+                .toUri();
+        return ResponseEntity.created(uri).body(criado);
     }
 
     @GetMapping
-    public Page<LivroListagemDTO> listar(@PageableDefault(size = 10, sort = {"titulo"}) Pageable paginacao) {
-        return service.listar(paginacao);
+    public ResponseEntity<Page<LivroListagemDTO>> listar(
+            @PageableDefault(size = 10, sort = {"titulo"}) Pageable paginacao) {
+        return ResponseEntity.ok(service.listar(paginacao));
     }
 
-    /// @Valid dispara as validações do DTO (@NotBlank, @Size, @NotNull) antes de entrar no método.
-    ///Se algo falhar, o Spring responde 400 Bad Request sem chegar no service.
-
-    @PostMapping
-    public ResponseEntity<LivroResponseDTO> criar(@RequestBody @Valid LivroRequestDTO request) {
-        LivroResponseDTO criado = service.criar(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+    @GetMapping("/{id}")
+    public ResponseEntity<LivroResponseDTO> detalhar(@PathVariable Long id) {
+        return ResponseEntity.ok(service.detalhar(id));
     }
 
     @PutMapping("/{id}")
-    public LivroResponseDTO atualizar(@PathVariable Long id,
-                                      @RequestBody @Valid LivroAtualizacaoDTO dados) {
-        return service.atualizar(id, dados);
+    public ResponseEntity<LivroResponseDTO> atualizar(@PathVariable Long id,
+                                                      @RequestBody @Valid LivroAtualizacaoDTO dados) {
+        return ResponseEntity.ok(service.atualizar(id, dados));
     }
 
     @DeleteMapping("/{id}")
