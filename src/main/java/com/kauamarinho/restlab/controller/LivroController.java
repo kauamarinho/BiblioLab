@@ -4,13 +4,11 @@ import com.kauamarinho.restlab.dto.LivroAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LivroListagemDTO;
 import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import com.kauamarinho.restlab.dto.LivroResponseDTO;
-import com.kauamarinho.restlab.model.Livro;
 import com.kauamarinho.restlab.service.LivroService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.kauamarinho.restlab.repository.LivroRepository;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -33,19 +31,16 @@ import org.springframework.data.web.PageableDefault;
 
 public class LivroController {
 
-    private final LivroRepository repository;
     private final LivroService service;
 
-    public LivroController(LivroRepository repository, LivroService service){
-        this.repository = repository;
+    public LivroController(LivroService service) {
         this.service = service;
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Livro> buscar(@PathVariable Long id) {
-            return repository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<LivroResponseDTO> detalhar(@PathVariable Long id) {
+        LivroResponseDTO livro = service.detalhar(id);
+        return ResponseEntity.ok(livro);
     }
 
     @GetMapping
