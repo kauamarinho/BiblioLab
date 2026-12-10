@@ -16,17 +16,17 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 
-// @GetMapping, @PostMapping, @PutMapping e @DeleteMapping
+/// @GetMapping, @PostMapping, @PutMapping e @DeleteMapping
 
-// ligam um método HTTP a um método Java. GET lê, POST cria, PUT substitui e DELETE apaga.
+/// ligam um método HTTP a um método Java. GET lê, POST cria, PUT substitui e DELETE apaga.
 
-//@PathVariable lê o {id} da URL.
-// @RequestBody converte o JSON do corpo em objeto Java.
+/// @PathVariable lê o {id} da URL.
+/// @RequestBody converte o JSON do corpo em objeto Java.
 
-//O repository é injetado pelo construtor.
-// Isso é injeção de dependência:
-// o Spring cria o LivroRepository e entrega pronto.
-// Com um único construtor, nem precisa de @Autowired.
+///  O repository é injetado pelo construtor.
+///  Isso é injeção de dependência:
+///  o Spring cria o LivroRepository e entrega pronto.
+///  Com um único construtor, nem precisa de @Autowired.
 
 @RestController // @RestController junta @Controller e @ResponseBody: a classe recebe requisições HTTP e o retorno vira JSON automaticamente.
 @RequestMapping("/livros") // @RequestMapping("/livros") define o prefixo de URL de todos os métodos.
@@ -52,9 +52,6 @@ public class LivroController {
     public Page<LivroListagemDTO> listar(@PageableDefault(size = 10, sort = {"titulo"}) Pageable paginacao) {
         return service.listar(paginacao);
     }
-
-
-
 
     /// @Valid dispara as validações do DTO (@NotBlank, @Size, @NotNull) antes de entrar no método.
     ///Se algo falhar, o Spring responde 400 Bad Request sem chegar no service.
