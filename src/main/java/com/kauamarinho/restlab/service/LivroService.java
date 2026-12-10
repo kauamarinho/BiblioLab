@@ -7,6 +7,7 @@ import com.kauamarinho.restlab.dto.LivroResponseDTO;
 import com.kauamarinho.restlab.mapper.LivroMapper;
 import com.kauamarinho.restlab.model.Livro;
 import com.kauamarinho.restlab.repository.LivroRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -43,5 +44,12 @@ public class LivroService {
         Livro livro = repository.getReferenceById(id);
         livro.atualizar(dados);
         return mapper.toResponse(livro);
+    }
+
+    @Transactional
+    public void excluir(Long id) {
+        Livro livro = repository.findById(id)
+                .orElseThrow(EntityNotFoundException::new);
+        livro.excluir();
     }
 }
