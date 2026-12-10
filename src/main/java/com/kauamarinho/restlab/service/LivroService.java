@@ -26,7 +26,8 @@ public class LivroService {
 
     @Transactional(readOnly = true)
     public Page<LivroListagemDTO> listar(Pageable paginacao) {
-        return repository.findAll(paginacao).map(LivroListagemDTO::new);
+        return repository.findAllByAtivoTrue(paginacao)
+                .map(LivroListagemDTO::new);
     }
 
     /// @Transactional: o método roda dentro de uma transação. Se algo lançar exceção no meio,
