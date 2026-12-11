@@ -4,7 +4,6 @@ import com.kauamarinho.restlab.dto.LivroAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LivroListagemDTO;
 import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import com.kauamarinho.restlab.dto.LivroResponseDTO;
-import com.kauamarinho.restlab.mapper.LivroMapper;
 import com.kauamarinho.restlab.model.Livro;
 import com.kauamarinho.restlab.repository.LivroRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -16,12 +15,16 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class LivroService {
 
-    private final LivroRepository repository;  // Os campos final garantem que nada fica nulo e facilitam testar com Mockito.
-    private final LivroMapper mapper;
+    private final LivroRepository repository;
 
-    public LivroService(LivroRepository repository, LivroMapper mapper) {
+    public LivroService(LivroRepository repository) {
         this.repository = repository;
-        this.mapper = mapper;
+    }
+
+    @Transactional
+    public LivroResponseDTO criar(LivroRequestDTO request) {
+        Livro livro = repository.save(new Livro(request));
+        return new LivroResponseDTO(livro);
     }
 
     @Transactional(readOnly = true)
@@ -32,24 +35,14 @@ public class LivroService {
 
     @Transactional(readOnly = true)
     public LivroResponseDTO detalhar(Long id) {
-        return mapper.toResponse(buscarAtivo(id));
-    }
-
-    /// @Transactional: o método roda dentro de uma transação. Se algo lançar exceção no meio,
-    /// o Spring faz rollback e nada fica pela metade no banco.
-
-    @Transactional
-    public LivroResponseDTO criar(LivroRequestDTO request) {
-        Livro livro = mapper.toEntity(request); // DTO -> entidade
-        Livro salvo = repository.save(livro); // INSERT no H2
-        return mapper.toResponse(salvo); // entidade -> DTO
+        return new LivroResponseDTO(buscarAtivo(id));
     }
 
     @Transactional
     public LivroResponseDTO atualizar(Long id, LivroAtualizacaoDTO dados) {
         Livro livro = buscarAtivo(id);
         livro.atualizar(dados);
-        return mapper.toResponse(livro);
+        return new LivroResponseDTO(livro);
     }
 
     @Transactional
