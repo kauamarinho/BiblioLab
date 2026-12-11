@@ -1,9 +1,13 @@
 package com.kauamarinho.restlab.controller;
 
+import com.kauamarinho.restlab.dto.LeitorListagemDTO;        // novo import
 import com.kauamarinho.restlab.dto.LeitorRequestDTO;
 import com.kauamarinho.restlab.dto.LeitorResponseDTO;
 import com.kauamarinho.restlab.service.LeitorService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;                 // novo import
+import org.springframework.data.domain.Pageable;             // novo import
+import org.springframework.data.web.PageableDefault;         // novo import
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -28,5 +32,11 @@ public class LeitorController {
                 .buildAndExpand(criado.id())        // troca {id} pelo id gerado
                 .toUri();
         return ResponseEntity.created(uri).body(criado); // 201 + Location + corpo
+    }
+
+    @GetMapping // GET /leitores
+    public ResponseEntity<Page<LeitorListagemDTO>> listar(
+            @PageableDefault(size = 10, sort = {"nome"}) Pageable paginacao) { // padrão: 10 por página, ordem alfabética
+        return ResponseEntity.ok(service.listar(paginacao));                   // 200 + página em JSON
     }
 }
