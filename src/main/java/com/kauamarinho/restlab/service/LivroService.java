@@ -32,9 +32,7 @@ public class LivroService {
 
     @Transactional(readOnly = true)
     public LivroResponseDTO detalhar(Long id) {
-        Livro livro = repository.findById(id)
-                .orElseThrow(EntityNotFoundException::new);
-        return mapper.toResponse(livro);
+        return mapper.toResponse(buscarAtivo(id));
     }
 
     /// @Transactional: o método roda dentro de uma transação. Se algo lançar exceção no meio,
@@ -49,15 +47,18 @@ public class LivroService {
 
     @Transactional
     public LivroResponseDTO atualizar(Long id, LivroAtualizacaoDTO dados) {
-        Livro livro = repository.getReferenceById(id);
+        Livro livro = buscarAtivo(id);
         livro.atualizar(dados);
         return mapper.toResponse(livro);
     }
 
     @Transactional
     public void excluir(Long id) {
-        Livro livro = repository.findById(id)
+        buscarAtivo(id).excluir();
+    }
+
+    private Livro buscarAtivo(Long id) {
+        return repository.findByIdAndAtivoTrue(id)
                 .orElseThrow(EntityNotFoundException::new);
-        livro.excluir();
     }
 }
