@@ -3,6 +3,7 @@ package com.kauamarinho.restlab.dto;
 import com.kauamarinho.restlab.model.Genero;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive; // novo: número tem que ser maior que zero
 import jakarta.validation.constraints.Size;
 
 // o que chegua na api
@@ -15,10 +16,13 @@ public record LivroRequestDTO(
         String titulo,
 
         @NotBlank(message = "O autor é obrigatório")
-        @Size(max = 255, message = "O título deve ter no máximo 255 caracteres")
+        @Size(max = 255, message = "O autor deve ter no máximo 255 caracteres")
         String autor,
 
-        String isbn,
+        @Size(max = 20, message = "O ISBN deve ter no máximo 20 caracteres")  // mesmo tamanho da coluna isbn (V1)
+        String isbn,                                                           // continua opcional (null passa)
+
+        @Positive(message = "O ano de publicação deve ser positivo")          // bloqueia 0 e negativos
         Integer anoPublicacao,
 
         @NotNull(message = "O gênero é obrigatório")
