@@ -1,6 +1,7 @@
 package com.kauamarinho.restlab.model;
 
 import com.kauamarinho.restlab.dto.LivroAtualizacaoDTO;
+import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import jakarta.persistence.*;
 
 @Entity
@@ -20,6 +21,14 @@ public class Livro {
     private Boolean ativo = true;
 
     public Livro() {}
+
+    public Livro(LivroRequestDTO dados) {
+        this.titulo = dados.titulo();
+        this.autor = dados.autor();
+        this.isbn = dados.isbn();
+        this.anoPublicacao = dados.anoPublicacao();
+        this.genero = dados.genero();
+    }
 
     public Genero getGenero() {
         return genero;
