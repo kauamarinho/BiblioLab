@@ -5,22 +5,24 @@ import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "livros") // marca a classe livro como tabela, o jpa cria a tabela sozinho a partir dela
+@Table(name = "livros")
 public class Livro {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // definem a chave primária
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Integer anoPublicacao;
-    private String isbn;
+
     private String titulo;
+    private String autor;
+    private String isbn;
+    private Integer anoPublicacao;
 
     @Enumerated(EnumType.STRING)
     private Genero genero;
 
-    private Boolean ativo = true;
+    private boolean ativo = true;
 
-    public Livro() {}
+    protected Livro() {}
 
     public Livro(LivroRequestDTO dados) {
         this.titulo = dados.titulo();
@@ -30,59 +32,13 @@ public class Livro {
         this.genero = dados.genero();
     }
 
-    public Genero getGenero() {
-        return genero;
-    }
-
-    public void setGenero(Genero genero) {
-        this.genero = genero;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
-
-    public String getAutor() {
-        return autor;
-    }
-
-    public void setAutor(String autor) {
-        this.autor = autor;
-    }
-
-    private String autor;
-
-    public Integer getAnoPublicacao() {
-        return anoPublicacao;
-    }
-
-    public void setAnoPublicacao(Integer anoPublicacao) {
-        this.anoPublicacao = anoPublicacao;
-    }
-
-    public String getIsbn() {
-        return isbn;
-    }
-
-    public void setIsbn(String isbn) {
-        this.isbn = isbn;
-    }
-
-    public Boolean getAtivo() {
-        return ativo;
-    }
+    public Long getId() { return id; }
+    public String getTitulo() { return titulo; }
+    public String getAutor() { return autor; }
+    public String getIsbn() { return isbn; }
+    public Integer getAnoPublicacao() { return anoPublicacao; }
+    public Genero getGenero() { return genero; }
+    public boolean isAtivo() { return ativo; }
 
     public void atualizar(LivroAtualizacaoDTO dados) {
         if (dados.titulo() != null) {
@@ -99,5 +55,4 @@ public class Livro {
     public void excluir() {
         this.ativo = false;
     }
-
 }
