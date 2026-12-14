@@ -1,13 +1,13 @@
 package com.kauamarinho.restlab.controller;
 
-import com.kauamarinho.restlab.dto.LeitorListagemDTO;        // novo import
+import com.kauamarinho.restlab.dto.LeitorListagemDTO;
 import com.kauamarinho.restlab.dto.LeitorRequestDTO;
 import com.kauamarinho.restlab.dto.LeitorResponseDTO;
 import com.kauamarinho.restlab.service.LeitorService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;                 // novo import
-import org.springframework.data.domain.Pageable;             // novo import
-import org.springframework.data.web.PageableDefault;         // novo import
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;

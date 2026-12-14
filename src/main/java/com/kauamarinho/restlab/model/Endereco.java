@@ -14,7 +14,7 @@ public class Endereco {
     private String numero;
     private String complemento;
 
-    public Endereco() {}
+    protected Endereco() {}
 
     public Endereco(EnderecoDTO dados) {
         this.logradouro = dados.logradouro();
