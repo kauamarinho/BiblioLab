@@ -8,12 +8,10 @@ public record LeitorResponseDTO(
         String email,
         String cpf,
         String telefone,
-        EnderecoDTO endereco,
-        Boolean ativo) {
+        EnderecoDTO endereco) {
 
     public LeitorResponseDTO(Leitor leitor) {
         this(leitor.getId(), leitor.getNome(), leitor.getEmail(), leitor.getCpf(),
-             leitor.getTelefone(), new EnderecoDTO(leitor.getEndereco()),
-             leitor.getAtivo());
+             leitor.getTelefone(), new EnderecoDTO(leitor.getEndereco()));
     }
 }
