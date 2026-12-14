@@ -1,6 +1,6 @@
 package com.kauamarinho.restlab.dto;
 
-// o que sai da api quando devolvemos um leitor completo
+import com.kauamarinho.restlab.model.Leitor;
 
 public record LeitorResponseDTO(
         Long id,
@@ -8,5 +8,12 @@ public record LeitorResponseDTO(
         String email,
         String cpf,
         String telefone,
-        EnderecoDTO endereco, // reaproveita o mesmo DTO da entrada
-        Boolean ativo) {}     // útil para quem consome a API saber o status
+        EnderecoDTO endereco,
+        Boolean ativo) {
+
+    public LeitorResponseDTO(Leitor leitor) {
+        this(leitor.getId(), leitor.getNome(), leitor.getEmail(), leitor.getCpf(),
+             leitor.getTelefone(), new EnderecoDTO(leitor.getEndereco()),
+             leitor.getAtivo());
+    }
+}
