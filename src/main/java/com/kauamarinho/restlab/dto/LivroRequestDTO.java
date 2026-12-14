@@ -19,10 +19,10 @@ public record LivroRequestDTO(
         @Size(max = 255, message = "O autor deve ter no máximo 255 caracteres")
         String autor,
 
-        @Size(max = 20, message = "O ISBN deve ter no máximo 20 caracteres")  // mesmo tamanho da coluna isbn (V1)
-        String isbn,                                                           // continua opcional (null passa)
+        @Size(max = 20, message = "O ISBN deve ter no máximo 20 caracteres")
+        String isbn,
 
-        @Positive(message = "O ano de publicação deve ser positivo")          // bloqueia 0 e negativos
+        @Positive(message = "O ano de publicação deve ser positivo")
         Integer anoPublicacao,
 
         @NotNull(message = "O gênero é obrigatório")

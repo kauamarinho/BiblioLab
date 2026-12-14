@@ -3,7 +3,7 @@ package com.kauamarinho.restlab.dto;
 // o que sai da api quando devolvemos um leitor completo
 
 public record LeitorResponseDTO(
-        Long id,              // gerado pelo banco
+        Long id,
         String nome,
         String email,
         String cpf,

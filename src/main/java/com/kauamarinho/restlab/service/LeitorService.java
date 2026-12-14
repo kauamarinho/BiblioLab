@@ -17,7 +17,7 @@ public class LeitorService {
     private final LeitorRepository repository; // acesso ao banco
     private final LeitorMapper mapper;         // conversão DTO <-> entidade
 
-    public LeitorService(LeitorRepository repository, LeitorMapper mapper) { // injeção pelo construtor
+    public LeitorService(LeitorRepository repository, LeitorMapper mapper) {
         this.repository = repository;
         this.mapper = mapper;
     }
@@ -28,7 +28,7 @@ public class LeitorService {
                 .map(LeitorListagemDTO::new);           // cada Leitor vira LeitorListagemDTO
     }
 
-    @Transactional // escrita no banco: se der erro no meio, rollback
+    @Transactional
     public LeitorResponseDTO cadastrar(LeitorRequestDTO request) {
         Leitor leitor = mapper.toEntity(request); // DTO -> entidade (com Endereco embutido)
         Leitor salvo = repository.save(leitor);   // INSERT INTO leitores (...)

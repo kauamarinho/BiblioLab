@@ -28,8 +28,8 @@ public class LeitorController {
     public ResponseEntity<LeitorResponseDTO> cadastrar(@RequestBody @Valid LeitorRequestDTO request, // JSON -> DTO + validação
                                                        UriComponentsBuilder uriBuilder) {           // ajuda a montar a URL do recurso criado
         LeitorResponseDTO criado = service.cadastrar(request);
-        URI uri = uriBuilder.path("/leitores/{id}")  // ex.: http://localhost:8080/leitores/1
-                .buildAndExpand(criado.id())        // troca {id} pelo id gerado
+        URI uri = uriBuilder.path("/leitores/{id}")
+                .buildAndExpand(criado.id())
                 .toUri();
         return ResponseEntity.created(uri).body(criado); // 201 + Location + corpo
     }
