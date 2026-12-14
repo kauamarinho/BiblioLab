@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.model;
 
+import com.kauamarinho.restlab.dto.LeitorRequestDTO;
 import jakarta.persistence.*;
 
 @Entity
@@ -21,6 +22,14 @@ public class Leitor {
     private Boolean ativo = true;
 
     public Leitor() {}
+
+    public Leitor(LeitorRequestDTO dados) {
+        this.nome = dados.nome();
+        this.email = dados.email();
+        this.cpf = dados.cpf();
+        this.telefone = dados.telefone();
+        this.endereco = new Endereco(dados.endereco());
+    }
 
     public Long getId() { return id; }
 
