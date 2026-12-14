@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.dto;
 
+import com.kauamarinho.restlab.model.Endereco;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -30,4 +31,9 @@ public record EnderecoDTO(
 
         @Size(max = 100, message = "O complemento deve ter no máximo 100 caracteres")
         String complemento) {
+
+    public EnderecoDTO(Endereco endereco) {
+        this(endereco.getLogradouro(), endereco.getBairro(), endereco.getCep(),
+             endereco.getCidade(), endereco.getUf(), endereco.getNumero(), endereco.getComplemento());
+    }
 }
