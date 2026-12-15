@@ -5,6 +5,7 @@ import com.kauamarinho.restlab.dto.LeitorRequestDTO;
 import com.kauamarinho.restlab.dto.LeitorResponseDTO;
 import com.kauamarinho.restlab.model.Leitor;
 import com.kauamarinho.restlab.repository.LeitorRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -29,5 +30,15 @@ public class LeitorService {
     public Page<LeitorListagemDTO> listar(Pageable paginacao) {
         return repository.findAllByAtivoTrue(paginacao)
                 .map(LeitorListagemDTO::new);
+    }
+
+    @Transactional(readOnly = true)
+    public LeitorResponseDTO detalhar(Long id) {
+        return new LeitorResponseDTO(buscarAtivo(id));
+    }
+
+    private Leitor buscarAtivo(Long id) {
+        return repository.findByIdAndAtivoTrue(id)
+                .orElseThrow(EntityNotFoundException::new);
     }
 }
