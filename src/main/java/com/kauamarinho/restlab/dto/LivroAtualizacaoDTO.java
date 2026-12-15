@@ -4,6 +4,11 @@ import com.kauamarinho.restlab.model.Genero;
 import jakarta.validation.constraints.Size;
 
 public record LivroAtualizacaoDTO(
-        @Size(max = 150) String titulo,
-        @Size(max = 100) String autor,
-        Genero genero) {}
+        @Size(max = 255, message = "O título deve ter no máximo 255 caracteres")
+        String titulo,
+
+        @Size(max = 255, message = "O autor deve ter no máximo 255 caracteres")
+        String autor,
+
+        Genero genero) {
+}
