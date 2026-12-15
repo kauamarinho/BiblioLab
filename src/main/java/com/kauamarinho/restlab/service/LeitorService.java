@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.service;
 
+import com.kauamarinho.restlab.dto.LeitorAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LeitorListagemDTO;
 import com.kauamarinho.restlab.dto.LeitorRequestDTO;
 import com.kauamarinho.restlab.dto.LeitorResponseDTO;
@@ -35,6 +36,13 @@ public class LeitorService {
     @Transactional(readOnly = true)
     public LeitorResponseDTO detalhar(Long id) {
         return new LeitorResponseDTO(buscarAtivo(id));
+    }
+
+    @Transactional
+    public LeitorResponseDTO atualizar(Long id, LeitorAtualizacaoDTO dados) {
+        Leitor leitor = buscarAtivo(id);
+        leitor.atualizar(dados);
+        return new LeitorResponseDTO(leitor);
     }
 
     private Leitor buscarAtivo(Long id) {
