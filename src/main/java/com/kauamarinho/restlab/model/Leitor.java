@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.model;
 
+import com.kauamarinho.restlab.dto.LeitorAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LeitorRequestDTO;
 import jakarta.persistence.*;
 
@@ -38,4 +39,16 @@ public class Leitor {
     public String getTelefone() { return telefone; }
     public Endereco getEndereco() { return endereco; }
     public boolean isAtivo() { return ativo; }
+
+    public void atualizar(LeitorAtualizacaoDTO dados) {
+        if (dados.nome() != null && !dados.nome().isBlank()) {
+            this.nome = dados.nome();
+        }
+        if (dados.telefone() != null && !dados.telefone().isBlank()) {
+            this.telefone = dados.telefone();
+        }
+        if (dados.endereco() != null) {
+            this.endereco = new Endereco(dados.endereco());
+        }
+    }
 }
