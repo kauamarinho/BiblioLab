@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.controller;
 
+import com.kauamarinho.restlab.dto.LeitorAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LeitorListagemDTO;
 import com.kauamarinho.restlab.dto.LeitorRequestDTO;
 import com.kauamarinho.restlab.dto.LeitorResponseDTO;
@@ -43,5 +44,11 @@ public class LeitorController {
     @GetMapping("/{id}")
     public ResponseEntity<LeitorResponseDTO> detalhar(@PathVariable Long id) {
         return ResponseEntity.ok(service.detalhar(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<LeitorResponseDTO> atualizar(@PathVariable Long id,
+                                                       @RequestBody @Valid LeitorAtualizacaoDTO dados) {
+        return ResponseEntity.ok(service.atualizar(id, dados));
     }
 }
