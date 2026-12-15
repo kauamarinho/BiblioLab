@@ -39,4 +39,9 @@ public class LeitorController {
             @PageableDefault(size = 10, sort = {"nome"}) Pageable paginacao) { // padrão: 10 por página, ordem alfabética
         return ResponseEntity.ok(service.listar(paginacao));                   // 200 + página em JSON
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<LeitorResponseDTO> detalhar(@PathVariable Long id) {
+        return ResponseEntity.ok(service.detalhar(id));
+    }
 }
