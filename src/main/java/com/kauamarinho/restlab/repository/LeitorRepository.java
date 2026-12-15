@@ -5,7 +5,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Optional;
+
 public interface LeitorRepository extends JpaRepository<Leitor, Long> {
 
-    Page<Leitor> findAllByAtivoTrue(Pageable paginacao); // SELECT ... FROM leitores WHERE ativo = true LIMIT/OFFSET
+    Page<Leitor> findAllByAtivoTrue(Pageable paginacao);
+
+    Optional<Leitor> findByIdAndAtivoTrue(Long id);
 }
