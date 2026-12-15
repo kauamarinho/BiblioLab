@@ -51,4 +51,8 @@ public class Leitor {
             this.endereco = new Endereco(dados.endereco());
         }
     }
+
+    public void excluir() {
+        this.ativo = false;
+    }
 }
