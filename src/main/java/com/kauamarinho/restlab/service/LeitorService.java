@@ -45,6 +45,12 @@ public class LeitorService {
         return new LeitorResponseDTO(leitor);
     }
 
+    @Transactional
+    public void excluir(Long id) {
+        Leitor leitor = buscarAtivo(id);
+        leitor.excluir();
+    }
+
     private Leitor buscarAtivo(Long id) {
         return repository.findByIdAndAtivoTrue(id)
                 .orElseThrow(EntityNotFoundException::new);
