@@ -1,11 +1,15 @@
 package com.kauamarinho.restlab.exception;
 
+import com.kauamarinho.restlab.dto.CampoErroDTO;
 import com.kauamarinho.restlab.dto.ErroResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -15,6 +19,17 @@ public class GlobalExceptionHandler {
                                                                HttpServletRequest request) {
         HttpStatus status = HttpStatus.NOT_FOUND;
         ErroResponseDTO corpo = new ErroResponseDTO(status, ex.getMessage(), request.getRequestURI());
+        return ResponseEntity.status(status).body(corpo);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErroResponseDTO> tratarValidacao(MethodArgumentNotValidException ex,
+                                                           HttpServletRequest request) {
+        List<CampoErroDTO> campos = ex.getFieldErrors().stream()
+                .map(CampoErroDTO::new)
+                .toList();
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        ErroResponseDTO corpo = new ErroResponseDTO(status, "Dados inválidos", request.getRequestURI(), campos);
         return ResponseEntity.status(status).body(corpo);
     }
 }
