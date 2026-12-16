@@ -3,6 +3,7 @@ package com.kauamarinho.restlab.exception;
 import com.kauamarinho.restlab.dto.CampoErroDTO;
 import com.kauamarinho.restlab.dto.ErroResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -30,6 +31,15 @@ public class GlobalExceptionHandler {
                 .toList();
         HttpStatus status = HttpStatus.BAD_REQUEST;
         ErroResponseDTO corpo = new ErroResponseDTO(status, "Dados inválidos", request.getRequestURI(), campos);
+        return ResponseEntity.status(status).body(corpo);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErroResponseDTO> tratarConflito(DataIntegrityViolationException ex,
+                                                          HttpServletRequest request) {
+        HttpStatus status = HttpStatus.CONFLICT;
+        String mensagem = "Os dados conflitam com um registro já existente (ex.: e-mail ou CPF já cadastrado)";
+        ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
         return ResponseEntity.status(status).body(corpo);
     }
 }
