@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -39,6 +40,15 @@ public class GlobalExceptionHandler {
                                                           HttpServletRequest request) {
         HttpStatus status = HttpStatus.CONFLICT;
         String mensagem = "Os dados conflitam com um registro já existente (ex.: e-mail ou CPF já cadastrado)";
+        ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
+        return ResponseEntity.status(status).body(corpo);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErroResponseDTO> tratarCorpoInvalido(HttpMessageNotReadableException ex,
+                                                               HttpServletRequest request) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        String mensagem = "Corpo da requisição inválido: confira o formato do JSON e os valores dos campos";
         ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
         return ResponseEntity.status(status).body(corpo);
     }
