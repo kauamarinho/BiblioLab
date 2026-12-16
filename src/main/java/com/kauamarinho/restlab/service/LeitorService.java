@@ -4,9 +4,9 @@ import com.kauamarinho.restlab.dto.LeitorAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LeitorListagemDTO;
 import com.kauamarinho.restlab.dto.LeitorRequestDTO;
 import com.kauamarinho.restlab.dto.LeitorResponseDTO;
+import com.kauamarinho.restlab.exception.RecursoNaoEncontradoException;
 import com.kauamarinho.restlab.model.Leitor;
 import com.kauamarinho.restlab.repository.LeitorRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -53,6 +53,6 @@ public class LeitorService {
 
     private Leitor buscarAtivo(Long id) {
         return repository.findByIdAndAtivoTrue(id)
-                .orElseThrow(EntityNotFoundException::new);
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Leitor não encontrado: " + id));
     }
 }
