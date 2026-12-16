@@ -4,9 +4,9 @@ import com.kauamarinho.restlab.dto.LivroAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LivroListagemDTO;
 import com.kauamarinho.restlab.dto.LivroRequestDTO;
 import com.kauamarinho.restlab.dto.LivroResponseDTO;
+import com.kauamarinho.restlab.exception.RecursoNaoEncontradoException;
 import com.kauamarinho.restlab.model.Livro;
 import com.kauamarinho.restlab.repository.LivroRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -52,6 +52,6 @@ public class LivroService {
 
     private Livro buscarAtivo(Long id) {
         return repository.findByIdAndAtivoTrue(id)
-                .orElseThrow(EntityNotFoundException::new);
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Livro não encontrado: " + id));
     }
 }
