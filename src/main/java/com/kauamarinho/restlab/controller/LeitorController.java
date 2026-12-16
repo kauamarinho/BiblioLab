@@ -51,4 +51,10 @@ public class LeitorController {
                                                        @RequestBody @Valid LeitorAtualizacaoDTO dados) {
         return ResponseEntity.ok(service.atualizar(id, dados));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> excluir(@PathVariable Long id) {
+        service.excluir(id);
+        return ResponseEntity.noContent().build();
+    }
 }
