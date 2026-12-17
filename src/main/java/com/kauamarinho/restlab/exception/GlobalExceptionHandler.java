@@ -10,6 +10,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.List;
 
@@ -58,6 +59,15 @@ public class GlobalExceptionHandler {
                                                                 HttpServletRequest request) {
         HttpStatus status = HttpStatus.BAD_REQUEST;
         ErroResponseDTO corpo = new ErroResponseDTO(status, ex.getMessage(), request.getRequestURI());
+        return ResponseEntity.status(status).body(corpo);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErroResponseDTO> tratarTipoInvalido(MethodArgumentTypeMismatchException ex,
+                                                              HttpServletRequest request) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        String mensagem = "Valor inválido para o parâmetro '" + ex.getName() + "': " + ex.getValue();
+        ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
         return ResponseEntity.status(status).body(corpo);
     }
 }
