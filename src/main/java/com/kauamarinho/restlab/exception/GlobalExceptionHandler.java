@@ -3,6 +3,8 @@ package com.kauamarinho.restlab.exception;
 import com.kauamarinho.restlab.dto.CampoErroDTO;
 import com.kauamarinho.restlab.dto.ErroResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +21,8 @@ import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(RecursoNaoEncontradoException.class)
     public ResponseEntity<ErroResponseDTO> tratarNaoEncontrado(RecursoNaoEncontradoException ex,
@@ -96,6 +100,16 @@ public class GlobalExceptionHandler {
                                                                 HttpServletRequest request) {
         HttpStatus status = HttpStatus.UNSUPPORTED_MEDIA_TYPE;
         String mensagem = "Tipo de conteúdo não suportado: envie o corpo como application/json";
+        ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
+        return ResponseEntity.status(status).body(corpo);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErroResponseDTO> tratarErroInesperado(Exception ex,
+                                                                HttpServletRequest request) {
+        log.error("Erro inesperado em {} {}", request.getMethod(), request.getRequestURI(), ex);
+        HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
+        String mensagem = "Erro interno no servidor. Tente novamente mais tarde";
         ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
         return ResponseEntity.status(status).body(corpo);
     }
