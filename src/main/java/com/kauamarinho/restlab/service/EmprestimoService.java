@@ -1,0 +1,40 @@
+package com.kauamarinho.restlab.service;
+
+import com.kauamarinho.restlab.dto.EmprestimoRequestDTO;
+import com.kauamarinho.restlab.dto.EmprestimoResponseDTO;
+import com.kauamarinho.restlab.exception.RegraDeNegocioException;
+import com.kauamarinho.restlab.model.Emprestimo;
+import com.kauamarinho.restlab.model.Leitor;
+import com.kauamarinho.restlab.model.Livro;
+import com.kauamarinho.restlab.repository.EmprestimoRepository;
+import com.kauamarinho.restlab.repository.LeitorRepository;
+import com.kauamarinho.restlab.repository.LivroRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class EmprestimoService {
+
+    private final EmprestimoRepository repository;
+    private final LivroRepository livroRepository;
+    private final LeitorRepository leitorRepository;
+
+    public EmprestimoService(EmprestimoRepository repository,
+                             LivroRepository livroRepository,
+                             LeitorRepository leitorRepository) {
+        this.repository = repository;
+        this.livroRepository = livroRepository;
+        this.leitorRepository = leitorRepository;
+    }
+
+    @Transactional
+    public EmprestimoResponseDTO emprestar(EmprestimoRequestDTO dados) {
+        Livro livro = livroRepository.findByIdAndAtivoTrue(dados.idLivro())
+                .orElseThrow(() -> new RegraDeNegocioException("Livro informado não existe ou está inativo: " + dados.idLivro()));
+        Leitor leitor = leitorRepository.findByIdAndAtivoTrue(dados.idLeitor())
+                .orElseThrow(() -> new RegraDeNegocioException("Leitor informado não existe ou está inativo: " + dados.idLeitor()));
+
+        Emprestimo emprestimo = repository.save(new Emprestimo(livro, leitor, dados.dataDevolucaoPrevista()));
+        return new EmprestimoResponseDTO(emprestimo);
+    }
+}
