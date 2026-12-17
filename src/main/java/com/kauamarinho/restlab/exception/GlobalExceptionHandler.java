@@ -7,10 +7,13 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.List;
 
@@ -67,6 +70,32 @@ public class GlobalExceptionHandler {
                                                               HttpServletRequest request) {
         HttpStatus status = HttpStatus.BAD_REQUEST;
         String mensagem = "Valor inválido para o parâmetro '" + ex.getName() + "': " + ex.getValue();
+        ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
+        return ResponseEntity.status(status).body(corpo);
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErroResponseDTO> tratarRotaInexistente(NoResourceFoundException ex,
+                                                                 HttpServletRequest request) {
+        HttpStatus status = HttpStatus.NOT_FOUND;
+        ErroResponseDTO corpo = new ErroResponseDTO(status, "Rota não encontrada", request.getRequestURI());
+        return ResponseEntity.status(status).body(corpo);
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErroResponseDTO> tratarMetodoNaoSuportado(HttpRequestMethodNotSupportedException ex,
+                                                                    HttpServletRequest request) {
+        HttpStatus status = HttpStatus.METHOD_NOT_ALLOWED;
+        String mensagem = "Método " + ex.getMethod() + " não é suportado nesta rota";
+        ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
+        return ResponseEntity.status(status).body(corpo);
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ErroResponseDTO> tratarTipoDeConteudo(HttpMediaTypeNotSupportedException ex,
+                                                                HttpServletRequest request) {
+        HttpStatus status = HttpStatus.UNSUPPORTED_MEDIA_TYPE;
+        String mensagem = "Tipo de conteúdo não suportado: envie o corpo como application/json";
         ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
         return ResponseEntity.status(status).body(corpo);
     }
