@@ -2,6 +2,7 @@ package com.kauamarinho.restlab.service;
 
 import com.kauamarinho.restlab.dto.EmprestimoRequestDTO;
 import com.kauamarinho.restlab.dto.EmprestimoResponseDTO;
+import com.kauamarinho.restlab.exception.RecursoNaoEncontradoException;
 import com.kauamarinho.restlab.exception.RegraDeNegocioException;
 import com.kauamarinho.restlab.model.Emprestimo;
 import com.kauamarinho.restlab.model.Leitor;
@@ -35,6 +36,13 @@ public class EmprestimoService {
                 .orElseThrow(() -> new RegraDeNegocioException("Leitor informado não existe ou está inativo: " + dados.idLeitor()));
 
         Emprestimo emprestimo = repository.save(new Emprestimo(livro, leitor, dados.dataDevolucaoPrevista()));
+        return new EmprestimoResponseDTO(emprestimo);
+    }
+
+    @Transactional(readOnly = true)
+    public EmprestimoResponseDTO detalhar(Long id) {
+        Emprestimo emprestimo = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Empréstimo não encontrado: " + id));
         return new EmprestimoResponseDTO(emprestimo);
     }
 }
