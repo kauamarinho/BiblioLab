@@ -52,4 +52,12 @@ public class GlobalExceptionHandler {
         ErroResponseDTO corpo = new ErroResponseDTO(status, mensagem, request.getRequestURI());
         return ResponseEntity.status(status).body(corpo);
     }
+
+    @ExceptionHandler(RegraDeNegocioException.class)
+    public ResponseEntity<ErroResponseDTO> tratarRegraDeNegocio(RegraDeNegocioException ex,
+                                                                HttpServletRequest request) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        ErroResponseDTO corpo = new ErroResponseDTO(status, ex.getMessage(), request.getRequestURI());
+        return ResponseEntity.status(status).body(corpo);
+    }
 }
