@@ -29,4 +29,9 @@ public class EmprestimoController {
                 .toUri();
         return ResponseEntity.created(uri).body(criado);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<EmprestimoResponseDTO> detalhar(@PathVariable Long id) {
+        return ResponseEntity.ok(service.detalhar(id));
+    }
 }
