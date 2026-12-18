@@ -13,4 +13,7 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
     @EntityGraph(attributePaths = {"livro", "leitor"})
     @Query("SELECT e FROM Emprestimo e WHERE :status IS NULL OR e.status = :status")
     Page<Emprestimo> listarPorStatus(StatusEmprestimo status, Pageable paginacao);
+
+    @EntityGraph(attributePaths = {"livro", "leitor"})
+    Page<Emprestimo> findAllByLeitorId(Long idLeitor, Pageable paginacao);
 }
