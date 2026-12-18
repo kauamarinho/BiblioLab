@@ -1,9 +1,15 @@
 package com.kauamarinho.restlab.controller;
 
+import com.kauamarinho.restlab.dto.EmprestimoListagemDTO;
 import com.kauamarinho.restlab.dto.EmprestimoRequestDTO;
 import com.kauamarinho.restlab.dto.EmprestimoResponseDTO;
+import com.kauamarinho.restlab.model.StatusEmprestimo;
 import com.kauamarinho.restlab.service.EmprestimoService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -28,6 +34,14 @@ public class EmprestimoController {
                 .buildAndExpand(criado.id())
                 .toUri();
         return ResponseEntity.created(uri).body(criado);
+    }
+
+    @GetMapping
+    public ResponseEntity<Page<EmprestimoListagemDTO>> listar(
+            @RequestParam(required = false) StatusEmprestimo status,
+            @PageableDefault(size = 10, sort = {"dataEmprestimo"},
+                             direction = Sort.Direction.DESC) Pageable paginacao) {
+        return ResponseEntity.ok(service.listar(status, paginacao));
     }
 
     @GetMapping("/{id}")
