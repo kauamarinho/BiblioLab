@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.service;
 
+import com.kauamarinho.restlab.dto.EmprestimoListagemDTO;
 import com.kauamarinho.restlab.dto.EmprestimoRequestDTO;
 import com.kauamarinho.restlab.dto.EmprestimoResponseDTO;
 import com.kauamarinho.restlab.exception.RecursoNaoEncontradoException;
@@ -7,9 +8,12 @@ import com.kauamarinho.restlab.exception.RegraDeNegocioException;
 import com.kauamarinho.restlab.model.Emprestimo;
 import com.kauamarinho.restlab.model.Leitor;
 import com.kauamarinho.restlab.model.Livro;
+import com.kauamarinho.restlab.model.StatusEmprestimo;
 import com.kauamarinho.restlab.repository.EmprestimoRepository;
 import com.kauamarinho.restlab.repository.LeitorRepository;
 import com.kauamarinho.restlab.repository.LivroRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,5 +48,11 @@ public class EmprestimoService {
         Emprestimo emprestimo = repository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Empréstimo não encontrado: " + id));
         return new EmprestimoResponseDTO(emprestimo);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<EmprestimoListagemDTO> listar(StatusEmprestimo status, Pageable paginacao) {
+        return repository.listarPorStatus(status, paginacao)
+                .map(EmprestimoListagemDTO::new);
     }
 }
