@@ -16,4 +16,6 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
 
     @EntityGraph(attributePaths = {"livro", "leitor"})
     Page<Emprestimo> findAllByLeitorId(Long idLeitor, Pageable paginacao);
+
+    boolean existsByLivroIdAndStatus(Long idLivro, StatusEmprestimo status);
 }
