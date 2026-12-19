@@ -1,13 +1,16 @@
 package com.kauamarinho.restlab.controller;
 
+import com.kauamarinho.restlab.dto.EmprestimoListagemDTO;
 import com.kauamarinho.restlab.dto.LeitorAtualizacaoDTO;
 import com.kauamarinho.restlab.dto.LeitorListagemDTO;
 import com.kauamarinho.restlab.dto.LeitorRequestDTO;
 import com.kauamarinho.restlab.dto.LeitorResponseDTO;
+import com.kauamarinho.restlab.service.EmprestimoService;
 import com.kauamarinho.restlab.service.LeitorService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,8 +24,11 @@ public class LeitorController {
 
     private final LeitorService service;
 
-    public LeitorController(LeitorService service) {
+    private final EmprestimoService emprestimoService;
+
+    public LeitorController(LeitorService service, EmprestimoService emprestimoService) {
         this.service = service;
+        this.emprestimoService = emprestimoService;
     }
 
     @PostMapping // POST /leitores
@@ -44,6 +50,14 @@ public class LeitorController {
     @GetMapping("/{id}")
     public ResponseEntity<LeitorResponseDTO> detalhar(@PathVariable Long id) {
         return ResponseEntity.ok(service.detalhar(id));
+    }
+
+    @GetMapping("/{id}/emprestimos")
+    public ResponseEntity<Page<EmprestimoListagemDTO>> listarEmprestimos(
+            @PathVariable Long id,
+            @PageableDefault(size = 10, sort = {"dataEmprestimo"},
+                             direction = Sort.Direction.DESC) Pageable paginacao) {
+        return ResponseEntity.ok(emprestimoService.listarPorLeitor(id, paginacao));
     }
 
     @PutMapping("/{id}")
