@@ -12,10 +12,13 @@ import com.kauamarinho.restlab.model.StatusEmprestimo;
 import com.kauamarinho.restlab.repository.EmprestimoRepository;
 import com.kauamarinho.restlab.repository.LeitorRepository;
 import com.kauamarinho.restlab.repository.LivroRepository;
+import com.kauamarinho.restlab.validacao.ValidadorEmprestimo;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class EmprestimoService {
@@ -23,13 +26,16 @@ public class EmprestimoService {
     private final EmprestimoRepository repository;
     private final LivroRepository livroRepository;
     private final LeitorRepository leitorRepository;
+    private final List<ValidadorEmprestimo> validadores;
 
     public EmprestimoService(EmprestimoRepository repository,
                              LivroRepository livroRepository,
-                             LeitorRepository leitorRepository) {
+                             LeitorRepository leitorRepository,
+                             List<ValidadorEmprestimo> validadores) {
         this.repository = repository;
         this.livroRepository = livroRepository;
         this.leitorRepository = leitorRepository;
+        this.validadores = validadores;
     }
 
     @Transactional
@@ -38,6 +44,8 @@ public class EmprestimoService {
                 .orElseThrow(() -> new RegraDeNegocioException("Livro informado não existe ou está inativo: " + dados.idLivro()));
         Leitor leitor = leitorRepository.findByIdAndAtivoTrue(dados.idLeitor())
                 .orElseThrow(() -> new RegraDeNegocioException("Leitor informado não existe ou está inativo: " + dados.idLeitor()));
+
+        validadores.forEach(validador -> validador.validar(dados));
 
         Emprestimo emprestimo = repository.save(new Emprestimo(livro, leitor, dados.dataDevolucaoPrevista()));
         return new EmprestimoResponseDTO(emprestimo);
