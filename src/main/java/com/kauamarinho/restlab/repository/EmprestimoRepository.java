@@ -18,4 +18,6 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
     Page<Emprestimo> findAllByLeitorId(Long idLeitor, Pageable paginacao);
 
     boolean existsByLivroIdAndStatus(Long idLivro, StatusEmprestimo status);
+
+    long countByLeitorIdAndStatus(Long idLeitor, StatusEmprestimo status);
 }
