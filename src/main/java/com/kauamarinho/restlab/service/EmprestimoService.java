@@ -55,4 +55,13 @@ public class EmprestimoService {
         return repository.listarPorStatus(status, paginacao)
                 .map(EmprestimoListagemDTO::new);
     }
+
+    @Transactional(readOnly = true)
+    public Page<EmprestimoListagemDTO> listarPorLeitor(Long idLeitor, Pageable paginacao) {
+        if (!leitorRepository.existsById(idLeitor)) {
+            throw new RecursoNaoEncontradoException("Leitor não encontrado: " + idLeitor);
+        }
+        return repository.findAllByLeitorId(idLeitor, paginacao)
+                .map(EmprestimoListagemDTO::new);
+    }
 }
