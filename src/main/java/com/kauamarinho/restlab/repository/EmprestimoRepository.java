@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import java.time.LocalDate;
+
 public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
 
     @EntityGraph(attributePaths = {"livro", "leitor"})
@@ -20,4 +22,6 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
     boolean existsByLivroIdAndStatus(Long idLivro, StatusEmprestimo status);
 
     long countByLeitorIdAndStatus(Long idLeitor, StatusEmprestimo status);
+
+    boolean existsByLeitorIdAndStatusAndDataDevolucaoPrevistaBefore(Long idLeitor, StatusEmprestimo status, LocalDate data);
 }
