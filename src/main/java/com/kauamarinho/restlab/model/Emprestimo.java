@@ -45,4 +45,9 @@ public class Emprestimo {
     public LocalDate getDataDevolucaoPrevista() { return dataDevolucaoPrevista; }
     public LocalDateTime getDataDevolucao() { return dataDevolucao; }
     public StatusEmprestimo getStatus() { return status; }
+
+    public void devolver() {
+        this.status = StatusEmprestimo.DEVOLVIDO;
+        this.dataDevolucao = LocalDateTime.now();
+    }
 }
