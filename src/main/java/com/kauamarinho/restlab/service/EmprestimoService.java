@@ -72,4 +72,16 @@ public class EmprestimoService {
         return repository.findAllByLeitorId(idLeitor, paginacao)
                 .map(EmprestimoListagemDTO::new);
     }
+
+    @Transactional
+    public EmprestimoResponseDTO devolver(Long id) {
+        Emprestimo emprestimo = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Empréstimo não encontrado: " + id));
+        if (emprestimo.getStatus() != StatusEmprestimo.ATIVO) {
+            throw new RegraDeNegocioException("Só é possível devolver um empréstimo ativo. Status atual: "
+                    + emprestimo.getStatus());
+        }
+        emprestimo.devolver();
+        return new EmprestimoResponseDTO(emprestimo);
+    }
 }
