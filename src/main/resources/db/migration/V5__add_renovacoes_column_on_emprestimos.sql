@@ -1,0 +1,1 @@
+ALTER TABLE emprestimos ADD COLUMN renovacoes INT NOT NULL DEFAULT 0;
