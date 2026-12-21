@@ -53,4 +53,9 @@ public class EmprestimoController {
     public ResponseEntity<EmprestimoResponseDTO> devolver(@PathVariable Long id) {
         return ResponseEntity.ok(service.devolver(id));
     }
+
+    @PatchMapping("/{id}/renovar")
+    public ResponseEntity<EmprestimoResponseDTO> renovar(@PathVariable Long id) {
+        return ResponseEntity.ok(service.renovar(id));
+    }
 }
