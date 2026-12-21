@@ -15,13 +15,15 @@ public record EmprestimoResponseDTO(
         LocalDateTime dataEmprestimo,
         LocalDate dataDevolucaoPrevista,
         LocalDateTime dataDevolucao,
-        StatusEmprestimo status) {
+        StatusEmprestimo status,
+        int renovacoes) {
 
     public EmprestimoResponseDTO(Emprestimo emprestimo) {
         this(emprestimo.getId(),
              emprestimo.getLivro().getId(), emprestimo.getLivro().getTitulo(),
              emprestimo.getLeitor().getId(), emprestimo.getLeitor().getNome(),
              emprestimo.getDataEmprestimo(), emprestimo.getDataDevolucaoPrevista(),
-             emprestimo.getDataDevolucao(), emprestimo.getStatus());
+             emprestimo.getDataDevolucao(), emprestimo.getStatus(),
+             emprestimo.getRenovacoes());
     }
 }
