@@ -28,6 +28,8 @@ public class Emprestimo {
     @Enumerated(EnumType.STRING)
     private StatusEmprestimo status;
 
+    private int renovacoes;
+
     protected Emprestimo() {}
 
     public Emprestimo(Livro livro, Leitor leitor, LocalDate dataDevolucaoPrevista) {
@@ -45,9 +47,15 @@ public class Emprestimo {
     public LocalDate getDataDevolucaoPrevista() { return dataDevolucaoPrevista; }
     public LocalDateTime getDataDevolucao() { return dataDevolucao; }
     public StatusEmprestimo getStatus() { return status; }
+    public int getRenovacoes() { return renovacoes; }
 
     public void devolver() {
         this.status = StatusEmprestimo.DEVOLVIDO;
         this.dataDevolucao = LocalDateTime.now();
+    }
+
+    public void renovar(int dias) {
+        this.dataDevolucaoPrevista = this.dataDevolucaoPrevista.plusDays(dias);
+        this.renovacoes++;
     }
 }
