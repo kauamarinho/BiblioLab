@@ -79,24 +79,14 @@ public class EmprestimoService {
 
     @Transactional
     public EmprestimoResponseDTO devolver(Long id) {
-        Emprestimo emprestimo = repository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Empréstimo não encontrado: " + id));
-        if (emprestimo.getStatus() != StatusEmprestimo.ATIVO) {
-            throw new RegraDeNegocioException("Só é possível devolver um empréstimo ativo. Status atual: "
-                    + emprestimo.getStatus());
-        }
+        Emprestimo emprestimo = buscarAtivo(id, "devolver");
         emprestimo.devolver();
         return new EmprestimoResponseDTO(emprestimo);
     }
 
     @Transactional
     public EmprestimoResponseDTO renovar(Long id) {
-        Emprestimo emprestimo = repository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Empréstimo não encontrado: " + id));
-        if (emprestimo.getStatus() != StatusEmprestimo.ATIVO) {
-            throw new RegraDeNegocioException("Só é possível renovar um empréstimo ativo. Status atual: "
-                    + emprestimo.getStatus());
-        }
+        Emprestimo emprestimo = buscarAtivo(id, "renovar");
         if (emprestimo.getDataDevolucaoPrevista().isBefore(LocalDate.now())) {
             throw new RegraDeNegocioException("Não é possível renovar um empréstimo em atraso. A devolução era até "
                     + emprestimo.getDataDevolucaoPrevista());
@@ -107,5 +97,15 @@ public class EmprestimoService {
         }
         emprestimo.renovar(DIAS_RENOVACAO);
         return new EmprestimoResponseDTO(emprestimo);
+    }
+
+    private Emprestimo buscarAtivo(Long id, String acao) {
+        Emprestimo emprestimo = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Empréstimo não encontrado: " + id));
+        if (emprestimo.getStatus() != StatusEmprestimo.ATIVO) {
+            throw new RegraDeNegocioException("Só é possível " + acao + " um empréstimo ativo. Status atual: "
+                    + emprestimo.getStatus());
+        }
+        return emprestimo;
     }
 }
