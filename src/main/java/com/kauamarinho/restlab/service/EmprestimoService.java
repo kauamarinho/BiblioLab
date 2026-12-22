@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.service;
 
+import com.kauamarinho.restlab.dto.EmprestimoCancelamentoDTO;
 import com.kauamarinho.restlab.dto.EmprestimoListagemDTO;
 import com.kauamarinho.restlab.dto.EmprestimoRequestDTO;
 import com.kauamarinho.restlab.dto.EmprestimoResponseDTO;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -26,6 +28,7 @@ public class EmprestimoService {
 
     private static final int MAXIMO_RENOVACOES = 2;
     private static final int DIAS_RENOVACAO = 7;
+    private static final int HORAS_PARA_CANCELAR = 24;
 
     private final EmprestimoRepository repository;
     private final LivroRepository livroRepository;
@@ -97,6 +100,17 @@ public class EmprestimoService {
         }
         emprestimo.renovar(DIAS_RENOVACAO);
         return new EmprestimoResponseDTO(emprestimo);
+    }
+
+    @Transactional
+    public void cancelar(Long id, EmprestimoCancelamentoDTO dados) {
+        Emprestimo emprestimo = buscarAtivo(id, "cancelar");
+        LocalDateTime limite = emprestimo.getDataEmprestimo().plusHours(HORAS_PARA_CANCELAR);
+        if (LocalDateTime.now().isAfter(limite)) {
+            throw new RegraDeNegocioException("Só é possível cancelar até " + HORAS_PARA_CANCELAR
+                    + " horas depois do empréstimo");
+        }
+        emprestimo.cancelar(dados.motivo());
     }
 
     private Emprestimo buscarAtivo(Long id, String acao) {
