@@ -18,10 +18,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
 public class EmprestimoService {
+
+    private static final int MAXIMO_RENOVACOES = 2;
+    private static final int DIAS_RENOVACAO = 7;
 
     private final EmprestimoRepository repository;
     private final LivroRepository livroRepository;
@@ -82,6 +86,26 @@ public class EmprestimoService {
                     + emprestimo.getStatus());
         }
         emprestimo.devolver();
+        return new EmprestimoResponseDTO(emprestimo);
+    }
+
+    @Transactional
+    public EmprestimoResponseDTO renovar(Long id) {
+        Emprestimo emprestimo = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Empréstimo não encontrado: " + id));
+        if (emprestimo.getStatus() != StatusEmprestimo.ATIVO) {
+            throw new RegraDeNegocioException("Só é possível renovar um empréstimo ativo. Status atual: "
+                    + emprestimo.getStatus());
+        }
+        if (emprestimo.getDataDevolucaoPrevista().isBefore(LocalDate.now())) {
+            throw new RegraDeNegocioException("Não é possível renovar um empréstimo em atraso. A devolução era até "
+                    + emprestimo.getDataDevolucaoPrevista());
+        }
+        if (emprestimo.getRenovacoes() >= MAXIMO_RENOVACOES) {
+            throw new RegraDeNegocioException("O empréstimo já atingiu o limite de " + MAXIMO_RENOVACOES
+                    + " renovações: " + id);
+        }
+        emprestimo.renovar(DIAS_RENOVACAO);
         return new EmprestimoResponseDTO(emprestimo);
     }
 }
