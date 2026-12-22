@@ -1,5 +1,6 @@
 package com.kauamarinho.restlab.controller;
 
+import com.kauamarinho.restlab.dto.EmprestimoCancelamentoDTO;
 import com.kauamarinho.restlab.dto.EmprestimoListagemDTO;
 import com.kauamarinho.restlab.dto.EmprestimoRequestDTO;
 import com.kauamarinho.restlab.dto.EmprestimoResponseDTO;
@@ -57,5 +58,12 @@ public class EmprestimoController {
     @PatchMapping("/{id}/renovar")
     public ResponseEntity<EmprestimoResponseDTO> renovar(@PathVariable Long id) {
         return ResponseEntity.ok(service.renovar(id));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> cancelar(@PathVariable Long id,
+                                         @RequestBody @Valid EmprestimoCancelamentoDTO dados) {
+        service.cancelar(id, dados);
+        return ResponseEntity.noContent().build();
     }
 }
